@@ -35,7 +35,7 @@ const Footer = () => {
 
         </div>
         <div className="border-t border-gray-700 mt-6 pt-4 text-center">
-          <p className="text-gray-400">© 2025 STUCKED-IN-TLE. All Rights Reserved.</p>
+          <p className="text-gray-400">© 2026 ANANYA KAUSHIK. All Rights Reserved.</p>
           <div className="mt-2">
             <a 
               href="https://instagram.com" 
