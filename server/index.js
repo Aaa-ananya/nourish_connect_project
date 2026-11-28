@@ -19,7 +19,7 @@ const cors = require("cors");
 const { compareSync } = require("bcrypt");
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CORS_ORIGIN,
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
@@ -27,7 +27,7 @@ app.use(
 
 let opts = {};
 opts.jwtFromRequest = ExtractJwt.fromAuthHeaderAsBearerToken();
-opts.secretOrKey = "process.env.JWT_SECRET";
+opts.secretOrKey = process.env.JWT_SECRET;
 passport.use(
     new JwtStrategy(opts, function (jwt_payload, done) {
         User.findOne({_id: jwt_payload.identifier}, function (err, user) {
