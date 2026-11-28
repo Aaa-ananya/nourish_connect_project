@@ -45,6 +45,7 @@ passport.use(
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 const PORT = process.env.PORT || 3000;
+app.get("/health", (req, res) => res.sendStatus(200));
 app.use("/auth", UserRoute);
 app.use("/donate", DonateRoute);
 app.use("/request", RequestRoute);
